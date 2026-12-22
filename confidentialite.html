@@ -10,32 +10,51 @@
 <main>
   <p><a href="index.html">Jarvis Ironman</a></p>
   <h1>Règles de confidentialité</h1>
-  <p class="chapo">Mise à jour le 25 novembre 2026.</p>
+  <p class="chapo">Mise à jour le 22 décembre 2026.</p>
 
   <h2>Application privée</h2>
-  <p>Jarvis Ironman est un assistant personnel utilisé uniquement par son développeur, sur son propre ordinateur. Il n'est ni vendu ni distribué au public.</p>
+  <p>Jarvis Ironman est un assistant personnel utilisé uniquement par son développeur, sur son propre ordinateur. Il n'est ni vendu ni distribué au public. Il n'envoie aucune statistique d'usage.</p>
 
   <h2>Données Google utilisées</h2>
   <ul>
-    <li><strong>Gmail</strong> (accès <code>gmail.modify</code>) : lire, rechercher et classer les e-mails, préparer des réponses et les envoyer après la validation de l'utilisateur.</li>
-    <li><strong>Google Agenda</strong> (accès <code>calendar.events</code>) : lire les événements et en créer ou en modifier après la validation de l'utilisateur.</li>
+    <li><strong>Gmail</strong> (accès <code>gmail.modify</code>) : chercher, lire et classer les e-mails, écrire des brouillons, envoyer un e-mail que l'utilisateur demande. Par défaut, l'envoi attend sa validation à l'écran.</li>
+    <li><strong>Google Agenda</strong> (accès <code>calendar.events</code>) : lire les événements, en créer à la demande de l'utilisateur, et lui rappeler ses rendez-vous. Par défaut, une invitation à d'autres personnes attend sa validation.</li>
+    <li><strong>Contacts Google</strong> (accès <code>contacts.readonly</code>, lecture seule) : trouver l'adresse ou le numéro d'une personne que l'utilisateur nomme. Le carnet entier n'est jamais envoyé : cinq personnes au plus, celles qui ressemblent au nom.</li>
   </ul>
-  <p>Ces données servent seulement à répondre aux demandes de l'utilisateur, au moment où il les fait.</p>
+  <p>Ces données servent seulement à répondre aux demandes de l'utilisateur et à lui annoncer ses rendez-vous.</p>
 
-  <h2>Où vont les données</h2>
+  <h2>Ce qui reste sur l'ordinateur</h2>
   <ul>
-    <li>Les jetons d'accès Google et l'historique restent sur l'ordinateur de l'utilisateur, hors de tout service en ligne.</li>
-    <li>Pour traiter une demande, le texte utile (par exemple un extrait d'e-mail) est envoyé au fournisseur d'intelligence artificielle choisi par l'utilisateur, qui produit la réponse.</li>
-    <li>Les données ne sont ni vendues, ni partagées, ni utilisées pour de la publicité.</li>
-    <li>Les données issues des API Google ne servent pas à entraîner des modèles d'intelligence artificielle.</li>
+    <li>Les jetons d'accès Google et les clés des services.</li>
+    <li>L'écoute du mot clé « hey, Jarvis », la fabrication de la voix de Jarvis et la comparaison des voix.</li>
+    <li>Le journal des actions, la mémoire des demandes de l'utilisateur et ses leçons. Le journal d'écoute, qui garde le texte entendu, s'efface après 7 jours.</li>
+  </ul>
+
+  <h2>Ce qui part vers un service en ligne</h2>
+  <ul>
+    <li><strong>Anthropic (Claude)</strong>, l'intelligence artificielle qui répond : la demande, la conversation en cours et le texte utile, par exemple un extrait d'e-mail, un événement ou un contact. Une image de l'écran, une photo ou une image de la webcam part seulement à la demande de l'utilisateur. Une tâche de code passe par Claude Code, avec le compte Claude de l'utilisateur.</li>
+    <li><strong>Groq</strong>, si l'utilisateur a mis sa clé : le son des demandes, pour le transcrire. Pendant la conversation qui suit une réponse, seulement si Google tarde ou échoue, ou n'a pas de clé.</li>
+    <li><strong>Google (API Gemini)</strong>, si l'utilisateur a mis sa clé : le son de la conversation qui suit une réponse, pour le transcrire.</li>
+    <li><strong>Simli</strong>, seulement quand l'avatar vidéo est ouvert : le son de ce que dit Jarvis, donc aussi un e-mail ou un événement qu'il lit à voix haute.</li>
+    <li><strong>Services de recherche, de météo et de films</strong> (SerpApi, DuckDuckGo, Google Maps, Open-Meteo, TMDB) : les mots de la recherche, la ville, l'adresse d'un itinéraire ou le titre.</li>
+  </ul>
+  <p>Sans clé Groq ni Google, la transcription se fait sur l'ordinateur.</p>
+  <p>Le micro peut capter une autre personne ou une télévision. Si Jarvis prend ce son pour une demande, il peut l'envoyer au service de transcription.</p>
+
+  <h2>Ce que ces services en font</h2>
+  <ul>
+    <li>Anthropic n'utilise pas, par défaut, les données de son API pour entraîner ses modèles, et les efface en général sous 30 jours (<a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training">entraînement</a>, <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">durée</a>).</li>
+    <li>Groq ne garde pas, par défaut, le son ni le texte des demandes (<a href="https://console.groq.com/docs/your-data">données chez Groq</a>).</li>
+    <li>En Europe, Google n'utilise pas ces données pour améliorer ses produits (<a href="https://ai.google.dev/gemini-api/terms">conditions de l'API Gemini</a>).</li>
   </ul>
 
   <h2>Respect des règles de Google</h2>
   <p>L'usage des données reçues des API Google respecte le <a href="https://developers.google.com/terms/api-services-user-data-policy">Règlement sur les données utilisateur dans les services d'API Google</a>, y compris ses exigences d'usage limité (Limited Use).</p>
+  <p>Ces données ne sont ni vendues, ni utilisées pour de la publicité, ni utilisées pour entraîner des modèles d'intelligence artificielle. Elles sont transmises à un autre service seulement dans les cas décrits plus haut, pour répondre à l'utilisateur ou lui annoncer un rendez-vous.</p>
 
   <h2>Supprimer l'accès et les données</h2>
   <ul>
-    <li>Retirer l'accès de Jarvis Ironman au compte Google : <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+    <li>Retirer l'accès de Jarvis Ironman au compte Google : bouton « Déconnecter Google » dans les réglages, ou <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
     <li>Effacer les données locales : supprimer les dossiers de données de Jarvis Ironman sur l'ordinateur.</li>
   </ul>
 
